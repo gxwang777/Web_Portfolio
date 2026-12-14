@@ -27,6 +27,7 @@ jobs:
       - run: npm install --prefix tools --no-save --package-lock=false --ignore-scripts sharp@0.34.5
       - run: npm run build
         env:
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -27,7 +27,11 @@ for (const file of ['style.css','gallery.js','projects.js','model.js','rig-codec
   write(out+file,file==='projects.js' ? text.replace('const variants = {};','const variants = '+JSON.stringify(variants)+';') : text);
 }
 
-const template = source('index.html');
+const measurement = process.env.GA_MEASUREMENT_ID || '';
+if (measurement && !/^G-[A-Z0-9]+$/.test(measurement)) throw Error('Invalid GA measurement ID');
+if (measurement) cpSync('analytics.js',out+'analytics.js');
+const template = source('index.html').replace('</body>',measurement
+  ? '<script defer src="analytics.js" data-measurement="'+measurement+'"></script></body>' : '</body>');
 const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const author = {'@type':'Person',name:'Wang Gaoxiang',alternateName:'王高翔',jobTitle:'Automotive Exterior and Industrial Designer'};
 const pages = ['index','about',...projects.map(p=>p.id)];
