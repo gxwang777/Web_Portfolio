@@ -37,7 +37,7 @@ for (const id of pages) {
   const home = id==='index';
   const title = p ? p.en+' | Wang Gaoxiang' : home ? 'Wang Gaoxiang | Automotive Exterior & Industrial Design Portfolio' : 'About Wang Gaoxiang | Industrial Designer';
   const description = p ? p.en+' — '+p.descriptionEn : home ? template.match(/name="description" content="([^"]+)"/)[1] : 'Wang Gaoxiang’s design experience at Magiclab, CYBERSPACE and BYD, education and contact information.';
-  const originalImage = p ? projectCover(p) : home ? 'assets/2026/page-16.jpg' : 'assets/2026/portrait.jpg';
+  const originalImage = p ? projectCover(p) : home ? 'assets/garage-en.jpg' : 'assets/2026/portrait.jpg';
   const image = variants[originalImage]?.full ?? originalImage;
   if (!existsSync(out+image)) throw Error(image);
   const schema = {'@context':'https://schema.org','@type':p?'CreativeWork':home?'CollectionPage':'ProfilePage',
@@ -51,6 +51,12 @@ for (const id of pages) {
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${origin}/${image}">
 <meta name="twitter:card" content="summary_large_image">
+${home ? `<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wang Gaoxiang’s 3D Design Garage in dark mode, featuring automotive and robotics projects">
+<meta name="twitter:image" content="${origin}/${image}">
+<meta name="twitter:image:alt" content="Wang Gaoxiang’s 3D Design Garage in dark mode">` : ''}
 ${origin ? '<link rel="canonical" href="'+url(id)+'"><meta property="og:url" content="'+url(id)+'">' : ''}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
   const body = home ? '<h1>'+escape(title)+'</h1><p>'+description+'</p><ul>'+projects.map(item=>
