@@ -1,0 +1,10 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  }
+}
