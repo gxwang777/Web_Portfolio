@@ -1,6 +1,6 @@
 import * as THREE from './node_modules/three/build/three.module.js';
 
-import { projectCover } from './projects.js';
+import { projectCover, thumbnail } from './projects.js';
 
 const modelColors = { u10:0xae8070, bao5:0x50738a, tai3:0x262a30, u7:0x8298ac, qinl:0x9eabb9, models:0xb4a178, magicdog:0x9699a4, racing:0xb2b5bb, compact:0x9ca0a4, magichand:0xc0c3c8, 'robot-arm':0x9099a7 };
 
@@ -765,7 +765,7 @@ export function mountGarage(host,projects,name,link,dark=false,personalSign='Per
       scheduleDraw();
     }
     playTone();
-    cover.src = projectCover(item.p);
+    cover.src = thumbnail(projectCover(item.p));
     caption.textContent = item.p.number+' / '+name(item.p);
   }
   function previewSide(clientX) {

@@ -22,6 +22,12 @@ export const projects = [
 
 export const spreads = number => 'assets/2026/page-' + String(number).padStart(2,'0') + '.jpg';
 
+// The static build supplies compressed variants. Local previews use originals.
+const variants = {};
+export const fullImage = src => variants[src]?.full ?? src;
+export const thumbnail = src => variants[src]?.thumb ?? fullImage(src);
+export const mobileImage = src => variants[src]?.mobile;
+
 // Use the same image in the index and both interactive scenes.
 export function projectCover(p){
   if(p.id==='compact') return 'assets/2026/compact/51.webp';

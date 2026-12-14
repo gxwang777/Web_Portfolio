@@ -24,6 +24,7 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci --ignore-scripts
+      - run: npm install --prefix tools --no-save --package-lock=false --ignore-scripts sharp@0.34.5
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}

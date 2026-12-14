@@ -1,4 +1,4 @@
-import { projects, resume, spreads, projectCover, designNotes } from './projects.js';
+import { projects, resume, spreads, projectCover, designNotes, fullImage, thumbnail, mobileImage } from './projects.js';
 
 const app = document.querySelector('#app');
 const nav = document.querySelector('#nav');
@@ -21,6 +21,12 @@ const type = project => {
 };
 const picture = (src,alt) => '<img src="'+src+'" alt="'+alt+'" loading="lazy" draggable="false">';
 const page = document.body.dataset.page;
+function imageSource(src) {
+  const mobile = mobileImage(src);
+  const full = fullImage(src);
+  const responsive = mobile ? ' srcset="'+mobile+' 1080w, '+full+' '+(Number(src.slice(-6,-4))>=30?2400:2200)+'w" sizes="100vw"' : '';
+  return 'src="'+full+'"'+responsive;
+}
 const link = project => page ? './'+project.id+'.html' : '#project/'+project.id;
 const homeLink = page && page !== 'index' ? './' : '';
 
@@ -70,7 +76,7 @@ function indexGrid(){
   return `<section class="index"><div class="index-head"><h2>${tr('Project index','项目索引')}<sup>${projects.length}</sup></h2>
     <div class="filters">${groups.map((label,i)=>`<button data-filter="${i}" aria-pressed="${filter===i}">${label}</button>`).join('')}</div></div>
     <div class="cards">${projects.map((p,i)=>`${p.personal && !projects[i-1]?.personal ? divider : ''}<a class="card" href="${link(p)}" data-group="${category(p)}" ${filter && filter!==category(p)?'hidden':''}>
-      <figure class="protected project-cover">${picture(projectCover(p),name(p))}</figure>
+      <figure class="protected project-cover">${picture(thumbnail(projectCover(p)),name(p))}</figure>
       <div class="card-caption"><span class="tag">${p.number}</span><h3>${name(p)}</h3><span aria-hidden="true">↗</span></div>
     </a>`).join('')}</div></section>`;
 }
@@ -80,7 +86,7 @@ function slide(){
   const film=projects[id].film;
   const media=film
     ? `<video muted playsinline preload="none" poster="${film.poster}" src="${film.src}" aria-hidden="true"></video>`
-    : `<img fetchpriority="high" src="${spreads(page)}" alt="">`;
+    : `<img fetchpriority="high" ${imageSource(spreads(page))} alt="">`;
   return `<a class="visual protected slide-${page}" href="${link(projects[id])}" aria-label="${name(projects[id])}">${media}</a>
     <div class="copy"><p class="kicker">${id===5?tr('Industrial design','工业设计'):tr('Automotive exterior','汽车外观设计')}</p>
     <h1><b>${tr(en,zh)}</b><br>${tr(model,local)}</h1>
@@ -94,7 +100,7 @@ function showcase(){
     <button aria-label="${tr('Next','下一个')}" data-step="1">${arrow}</button>
     <button data-rotation type="button"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path/></svg></button>
     <span class="count">0${selected+1}</span><span class="track" style="--progress:${25*(selected+1)}%"></span>04</div>
-    <div class="thumbs">${features.map(([id,page],i)=>`<button class="protected" data-select="${i}" aria-label="${name(projects[id])}" aria-pressed="${i===selected}">${picture(projects[id].film?.poster ?? spreads(page),'')}</button>`).join('')}</div></div>
+    <div class="thumbs">${features.map(([id,page],i)=>`<button class="protected" data-select="${i}" aria-label="${name(projects[id])}" aria-pressed="${i===selected}">${picture(thumbnail(projects[id].film?.poster ?? spreads(page)),'')}</button>`).join('')}</div></div>
   </section>${indexGrid()}`;
 }
 
@@ -374,7 +380,7 @@ function projectPage(p) {
   ${projectFilm(p)}${p.id==='racing'?modelViewer():''}${p.id==='u10'?'<div class="u10-info"><div>':''}
   <p class="intro">${tr(p.descriptionEn,p.descriptionZh)}</p>
   ${officialLink(p)}${p.id==='u10'?`</div>${collaborator()}</div>`:''}${designNotes[p.id] ? `<section class="design-note"><h2>${tr('Design','设计说明')}</h2><p>${tr(...designNotes[p.id])}</p></section>` : ''}<section class="project-stream${p.id==='racing'?' racing-gallery':''}" aria-label="${tr('Project gallery','项目图集')}">
-    ${p.id==='racing'?racingGallery():p.id==='compact'?compactGallery():projectImages(p).map(([src,label],i)=>`<figure class="protected"><img src="${src}" alt="${label}" loading="${i===0?'eager':'lazy'}" draggable="false"></figure>`).join('')}
+    ${p.id==='racing'?racingGallery():p.id==='compact'?compactGallery():projectImages(p).map(([src,label],i)=>`<figure class="protected"><img ${imageSource(src)} alt="${label}" loading="${i===0?'eager':'lazy'}" draggable="false"></figure>`).join('')}
   </section>
   <a class="next-project" href="${link(nextProject)}">${tr('Next project','下一个项目')} · ${name(nextProject)} →</a></article>`;
 }

@@ -3,11 +3,13 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { projects, projectCover, resume } from '../projects.js';
 import { transformRig } from '../rig-codec.js';
 
+import { optimizeImages } from './images.mjs';
 const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).href.replace(/\/$/, '') : '';
 const out = 'dist/';
 mkdirSync(out,{recursive:true});
 const rigPath = 'assets/2026/racing-rig.glb';
 cpSync('assets',out+'assets',{recursive:true,filter:path=>!path.endsWith('.glb')});
+const variants = await optimizeImages(out);
 const original = read(rigPath);
 const packed = gzipSync(transformRig(new Uint8Array(original),false),{level:9});
 if (!transformRig(gunzipSync(packed),true).equals(original)) throw Error('Rig roundtrip failed');
@@ -21,7 +23,8 @@ for (const path of ['LICENSE','build/three.module.min.js','build/three.core.min.
 }
 const source = path => read(path,'utf8').replaceAll('./node_modules/three/','./vendor/three/').replaceAll('three.module.js','three.module.min.js');
 for (const file of ['style.css','gallery.js','projects.js','model.js','rig-codec.js','gait.js','scene.js']) {
-  write(out+file,source(file));
+  const text = source(file);
+  write(out+file,file==='projects.js' ? text.replace('const variants = {};','const variants = '+JSON.stringify(variants)+';') : text);
 }
 
 const template = source('index.html');
@@ -34,7 +37,8 @@ for (const id of pages) {
   const home = id==='index';
   const title = p ? p.en+' | Wang Gaoxiang' : home ? 'Wang Gaoxiang | Automotive Exterior & Industrial Design Portfolio' : 'About Wang Gaoxiang | Industrial Designer';
   const description = p ? p.en+' — '+p.descriptionEn : home ? template.match(/name="description" content="([^"]+)"/)[1] : 'Wang Gaoxiang’s design experience at Magiclab, CYBERSPACE and BYD, education and contact information.';
-  const image = p ? projectCover(p) : home ? 'assets/2026/page-16.jpg' : 'assets/2026/portrait.jpg';
+  const originalImage = p ? projectCover(p) : home ? 'assets/2026/page-16.jpg' : 'assets/2026/portrait.jpg';
+  const image = variants[originalImage]?.full ?? originalImage;
   if (!existsSync(out+image)) throw Error(image);
   const schema = {'@context':'https://schema.org','@type':p?'CreativeWork':home?'CollectionPage':'ProfilePage',
     name:title,description,author,image:origin+'/'+image,
