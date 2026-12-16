@@ -40,7 +40,7 @@ for (const id of pages) {
   const p = projects.find(item=>item.id===id);
   const home = id==='index';
   const title = p ? p.en+' | Wang Gaoxiang' : home ? 'Wang Gaoxiang | Automotive Exterior & Industrial Design Portfolio' : 'About Wang Gaoxiang | Industrial Designer';
-  const description = p ? p.en+' — '+p.descriptionEn : home ? template.match(/name="description" content="([^"]+)"/)[1] : 'Wang Gaoxiang’s design experience at Magiclab, CYBERSPACE and BYD, education and contact information.';
+  const description = p ? p.en+' — '+p.descriptionEn : home ? template.match(/name="description" content="([^"]+)"/)[1] : 'Explore Wang Gaoxiang’s work at MagicLab, CYBERSPACE and BYD, along with his education and contact information.';
   const originalImage = p ? projectCover(p) : home ? 'assets/garage-en.jpg' : 'assets/2026/portrait.jpg';
   const image = variants[originalImage]?.full ?? originalImage;
   if (!existsSync(out+image)) throw Error(image);

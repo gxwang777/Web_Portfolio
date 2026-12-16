@@ -390,7 +390,7 @@ function about() {
   return `<article class="about resume-sheet"><section class="resume-identity">
     <figure class="protected">${picture('assets/2026/portrait.jpg',tr('Wang Gaoxiang with a Fangchengbao vehicle','Wang Gaoxiang 与方程豹车型合影'))}</figure>
     <h1>Wang Gaoxiang</h1><h2>${tr('About me','关于我')}</h2>
-    <p>${tr('Automotive Exterior/ID Designer','汽车外观与工业设计师')}</p>
+    <p>${tr('Automotive Exterior & Industrial Designer','汽车外观与工业设计师')}</p>
     <a href="mailto:cottom@foxmail.com">cottom@foxmail.com ↗</a>
   </section><div>${sections.slice(1).join('')}</div><div>${sections[0]}</div></article>`;
 }
@@ -413,7 +413,7 @@ async function render(route = location.hash || initialRoute) {
     : tr('Wang Gaoxiang | Automotive Exterior & Industrial Design Portfolio','王高翔 | 汽车外观与工业设计作品集');
   document.querySelector('meta[name="description"]').content = activeProject
     ? name(activeProject)+' — '+tr(activeProject.descriptionEn,activeProject.descriptionZh)
-    : route==='#about' ? tr('Wang Gaoxiang’s design experience at Magiclab, CYBERSPACE and BYD, education and contact information.','王高翔的工作经历、教育背景和联系方式。曾就职于魔法原子、超境汽车及比亚迪。')
+    : route==='#about' ? tr('Explore Wang Gaoxiang’s work at MagicLab, CYBERSPACE and BYD, along with his education and contact information.','王高翔的工作经历、教育背景和联系方式。曾就职于魔法原子、超境汽车及比亚迪。')
     : tr('Explore Wang Gaoxiang’s automotive exterior and industrial design portfolio, from BYD and YANGWANG vehicles to humanoid robots and interactive 3D models.','王高翔的汽车外观与工业设计作品集，涵盖仰望、方程豹、比亚迪车型、人形机器人及交互式三维模型。');
   if (lastRoute !== undefined && route !== lastRoute) window.scrollTo(0,0);
   if(route==="#work" && lastRoute!==route) document.querySelector("#work").scrollIntoView();

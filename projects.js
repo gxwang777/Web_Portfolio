@@ -8,7 +8,7 @@ export const projects = [
   ['racing','Full-size Racing Humanoid (180+)','全尺寸竞速人形（180+）','humanoid',3,4,3,0xec7ba2,'Industrial design concepts, model renderings and detail views.','工业设计前期方案、模型渲染与细节展示。'],
   ['compact','Compact Humanoid (165)','小尺寸人形（165）','humanoid',9,9,9,0x80c7ce,'Three design directions for a compact humanoid robot.','小尺寸人形机器人的三种设计方向。'],
   ['magichand','MagicHand S02','MagicHand S02 灵巧手','hand',7,7,7,0xc4d9a2,'Articulated robotic hand shown from multiple angles.','多角度展示关节式机器手。'],
-  ['robot-arm','Robot Arm','机械臂','arm',8,8,8,0xe6a076,'Industrial design renderings of the Magiclab articulated robot arm.','Magiclab 关节式机械臂的工业设计效果图。'],
+  ['robot-arm','Robot Arm','机械臂','arm',8,8,8,0xe6a076,'Industrial design renderings of the MagicLab articulated robot arm.','MagicLab 关节式机械臂的工业设计效果图。'],
   ['mini-gt','Honda Mini-GT Concept','本田 Mini-GT 概念车','auto',30,35,30,0xd1c9ce,'A 2030 compact GT study, from research and CR-Z:e sketches to exterior and cockpit renderings.','面向 2030 年的紧凑型 GT 设计，涵盖调研、CR-Z:e 草图、外观和座舱渲染。',true],
   ['polestar-coupe','Polestar Coupé','极星 Coupé 概念车','auto',36,41,36,0xe8b947,'A coupé study exploring Scandinavian simplicity, vehicle packaging and two exterior directions.','以北欧简约为灵感的双门概念车，包含整车布局及两套外观方案。',true],
   ['honda-survivor','Honda Survivor SUV','本田 Survivor SUV 概念车','suv',42,46,42,0xeb497e,'An angular SUV concept developed through layout studies, sketches, exterior renderings and a hand-built clay model.','以硬朗折线为特征的 SUV 概念，展示整车布局、草图、外观渲染与手工油泥模型。',true],
@@ -37,17 +37,17 @@ export function projectCover(p){
 
 export const resume = [
   [['Experience','工作经历'],[
-    ['2026 · Senior ID Designer at Magiclab · Suzhou / Shenzhen, China','2026 · 魔法原子机器人科技 高级工业设计师 · 中国苏州 / 深圳'],
-    ['2025–2026 · Leader Designer at CYBERSPACE · Guangzhou, China','2025–2026 · 超境汽车 主设计师 · 中国广州'],
+    ['2026 · Senior Industrial Designer at MagicLab · Suzhou / Shenzhen, China','2026 · 魔法原子机器人科技 高级工业设计师 · 中国苏州 / 深圳'],
+    ['2025–2026 · Lead Designer at CYBERSPACE · Guangzhou, China','2025–2026 · 超境汽车 主设计师 · 中国广州'],
     ['2022–2025 · Advanced Exterior Designer at BYD Global Design Center · Shenzhen, China','2022–2025 · 比亚迪全球设计中心高级外饰设计师 · 中国深圳'],
     ['2021 · Automotive Design Intern at SUBARU · Online','2021 · 斯巴鲁汽车设计实习 · 线上'],
-    ['2020 · Automotive Design Intern at Mitsubishi Motors · Okasaki, Japan','2020 · 三菱汽车设计实习 · 日本冈崎'],
+    ['2020 · Automotive Design Intern at Mitsubishi Motors · Okazaki, Japan','2020 · 三菱汽车设计实习 · 日本冈崎'],
     ['2018 · Automotive Design Intern at Honda R&D · Saitama, Japan','2018 · 本田技研汽车设计实习 · 日本埼玉']]],
   [['Education','教育背景'],[
-    ['2021–2022 · Tokyo Communication Arts Collage · Postgraduate Degree, Car Design','2021–2022 · 东京交流艺术学院 · 汽车设计研究生'],
-    ['2018–2021 · Tokyo Communication Arts Collage · Advanced Diploma, Car Design','2018–2021 · 东京交流艺术学院 · 汽车设计高度专门士'],
+    ['2021–2022 · Tokyo Communication Arts College · Postgraduate Degree, Car Design','2021–2022 · 东京交流艺术学院 · 汽车设计研究生'],
+    ['2018–2021 · Tokyo Communication Arts College · Advanced Diploma, Car Design','2018–2021 · 东京交流艺术学院 · 汽车设计高度专门士'],
     ['2013–2017 · Wuhan University of Technology · Bachelor of Fine Arts, Product Design','2013–2017 · 武汉理工大学 · 产品设计学士']]],
-  [['Software','设计软件'],[['Codex, Photoshop, Rhino, Blender, Alias, 3DMAX, Fusion360','Codex、Photoshop、Rhino、Blender、Alias、3DMAX、Fusion360']]],
+  [['Software','设计软件'],[['Codex, Photoshop, Rhino, Blender, Alias, 3ds Max, Fusion 360','Codex、Photoshop、Rhino、Blender、Alias、3ds Max、Fusion 360']]],
   [['Languages','语言'],[['Chinese (Native), English (Fluent), Japanese (Fluent)','中文（母语）、英语（流利）、日语（流利）']]]
 ];
 
