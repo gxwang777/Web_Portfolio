@@ -328,6 +328,19 @@ function racingGallery(){
     </div>`).join('')}</section>`).join('');
 }
 
+// Keep the original U10 artwork intact and typeset its corrected captions at the board scale.
+function boardCaption(src) {
+  const caption = {
+    'assets/2026/page-11.jpg': [1119, 718, 'Sketch research'],
+    'assets/2026/page-12.jpg': [134, 524, 'Side view'],
+    'assets/2026/page-13.jpg': [230, 137, 'Front &amp; rear design']
+  }[src];
+  if (!caption) return '';
+  const [x,y,label] = caption;
+  const second = label === 'Sketch research' ? '' : '<text y="34">Sketch research</text>';
+  return '<svg class="board-caption" viewBox="0 0 2200 777" aria-hidden="true"><g transform="translate('+x+' '+y+')"><rect x="-6" y="-6" width="200" height="'+(second?48:27)+'" fill="black"/><text y="13">'+label+'</text>'+second+'</g></svg>';
+}
+
 function projectImages(p) {
   const pages=Array.from({length:p.last-p.first+1},(_,i)=>p.first+i);
   const first=p.id==='u10'?p.first:p.cover;
@@ -380,7 +393,7 @@ function projectPage(p) {
   ${projectFilm(p)}${p.id==='racing'?modelViewer():''}${p.id==='u10'?'<div class="u10-info"><div>':''}
   <p class="intro">${tr(p.descriptionEn,p.descriptionZh)}</p>
   ${officialLink(p)}${p.id==='u10'?`</div>${collaborator()}</div>`:''}${designNotes[p.id] ? `<section class="design-note"><h2>${tr('Design','设计说明')}</h2><p>${tr(...designNotes[p.id])}</p></section>` : ''}<section class="project-stream${p.id==='racing'?' racing-gallery':''}" aria-label="${tr('Project gallery','项目图集')}">
-    ${p.id==='racing'?racingGallery():p.id==='compact'?compactGallery():projectImages(p).map(([src,label],i)=>`<figure class="protected"><img ${imageSource(src)} alt="${label}" loading="${i===0?'eager':'lazy'}" draggable="false"></figure>`).join('')}
+    ${p.id==='racing'?racingGallery():p.id==='compact'?compactGallery():projectImages(p).map(([src,label],i)=>`<figure class="protected"><img ${imageSource(src)} alt="${label}" loading="${i===0?'eager':'lazy'}" draggable="false">${boardCaption(src)}</figure>`).join('')}
   </section>
   <a class="next-project" href="${link(nextProject)}">${tr('Next project','下一个项目')} · ${name(nextProject)} →</a></article>`;
 }
